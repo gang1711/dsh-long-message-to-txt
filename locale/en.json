@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Long message to TXT",
+    "description": "Automatically turns a composer draft that reaches 3,500 characters into a UTF-8 TXT attachment and leaves a short summary in the input. You still press Enter to send. Upload failures keep the original text. Browser-only; no extra network requests."
+  }
+}

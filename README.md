@@ -1,2 +1,42 @@
-# dsh-long-message-to-txt
-DeepSeek Harness plugin: automatically turns a 3,500+ character composer draft into a UTF-8 TXT attachment.
+# 长消息自动转 TXT（dsh-long-message-to-txt）
+
+为 DeepSeek Harness（Web/Desktop 0.3.0-rc.5）提供一个客户端插件：当聊天输入框里的**草稿达到 3500 字**并稍作停顿时，自动把原文转成 **UTF-8（带 BOM）TXT 文件**，作为草稿附件挂在附件栏上，并把输入框里的长文换成一条简短摘要。
+
+## 功能
+
+- 阈值：**3500 字**（按 Unicode 字符计数；达到阈值后约 650 毫秒停顿触发）。
+- 自动转换：生成 `长消息_YYYYMMDD-HHMMSS_原文字数.txt`，文件内容为原文（前置 UTF-8 BOM，Windows 记事本可直接打开）。
+- 草稿摘要示例：`【长文已自动转为 TXT 附件：长消息_...txt（3521 字）】可继续在此补充短句，确认后按 Enter 发送。`
+- 不自动发送：转换后仍由您按 Enter 发送；发送内容是摘要 + TXT 附件。
+- 失败保护：TXT 上传中/失败时**不清空原文**；上传失败会保留附件重试入口，同时输入框原文仍在。若上传成功时您已经继续改写了原文，插件不会覆盖您的新内容。
+- 附件栏保留：图片缩略图（点击应用内灯箱预览，支持遮罩/✕/Esc 关闭）、文件卡、上传进度、移除、失败重试、标准文件与文件夹拖入添加、拖入提示遮罩。
+- 纯浏览器本地处理；插件自身不发送网络请求，TXT 走 DSH 原有 Session 附件上传通道。
+
+## 使用
+
+1. 在输入框正常写消息或粘贴长文。
+2. 草稿达到 3500 字并停顿后，自动生成 TXT 并挂到附件栏；输入框变短摘要。
+3. 可继续补充短句；按 Enter 发送。
+4. 如再写到 3500 字，会转成下一个 TXT 附件，不覆盖前一个。
+
+## 边界与已知限制
+
+- 这是 Client UI 插件，它接管 `conversation.input.attachments` 槽位（以更低优先级覆盖官方默认附件栏）；重新实现了文件/图片卡、上传进度、删除、重试、应用内图片灯箱与文件（含文件夹）拖入；视觉细节与官方原版并非逐像素一致。普通选择文件、粘贴文件与系统文件拖入不受影响；应用内跨面板拖拽图片的落点通过 `readFileDrag` 兼容，但不为其单独绘制悬浮提示。
+- DSH 的未发送草稿附件是浏览器内存对象；**发送前刷新页面/重启可能丢失尚未发送的 TXT 附件**（这是宿主当前机制，官方附件同样有该边界）；已经发送的附件会正常保存在会话里。
+- 阈值在 v1 固定为 3500 字；不支持在界面里改数值。
+- 仅支持 DSH `^0.3.0-rc.5`；升级 DSH 后若客户端 API 变化需要重新验证。
+- 不读取、不推断、不重写您的原文；只增加 BOM 后原样写入文件。
+
+## 安装
+
+本地目录安装（DSH Desktop）：**Plugins → Add plugin → 选择本目录**；或在 profile 里作为本地 bundle 安装。启用后对当前 profile 所有会话生效。
+
+公开源码仓库：<https://github.com/gang1711/dsh-long-message-to-txt>（MIT）。也可通过 DSH 插件管理从该仓库安装 bundle。
+
+## 文件
+
+- `client.js`：浏览器端插件（React 无构建，由 DSH Client 模块加载器加载）
+- `index.js`：Host 空入口（仅用于 bundle 清单）
+- `cordis.patch.yml`：bundle 补丁
+- `locale/en.json`、`locale/zh.json`：插件管理页展示文案
+- `icon.svg`：原创图标

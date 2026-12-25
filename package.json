@@ -1,0 +1,57 @@
+{
+  "name": "dsh-long-message-to-txt",
+  "version": "1.0.0",
+  "description": "Automatically turns a long composer draft (3,500+ characters) into a UTF-8 TXT attachment.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sophia / 影视拍摄团队",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gang1711/dsh-long-message-to-txt.git"
+  },
+  "homepage": "https://github.com/gang1711/dsh-long-message-to-txt#readme",
+  "bugs": {
+    "url": "https://github.com/gang1711/dsh-long-message-to-txt/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "composer",
+    "attachment",
+    "txt",
+    "long-message"
+  ],
+  "scripts": {
+    "test": "node tests/smoke.cjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
