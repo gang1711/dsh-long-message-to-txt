@@ -1,6 +1,6 @@
 {
   "name": "dsh-long-message-to-txt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automatically turns a long composer draft (3,500+ characters) into a UTF-8 TXT attachment.",
   "type": "module",
   "license": "MIT",
@@ -40,7 +40,7 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {
